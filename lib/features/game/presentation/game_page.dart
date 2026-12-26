@@ -10,6 +10,7 @@ import 'dialogs/action_confirm_dialog.dart';
 import 'dialogs/building_detail_dialog.dart';
 import 'dialogs/economic_report_dialog.dart';
 import 'settlement_management_page.dart';
+import 'political_page.dart';
 import 'widgets/domain_overview_panel.dart';
 import 'widgets/economy_panel.dart';
 import 'widgets/game_button.dart';
@@ -286,6 +287,14 @@ class _GamePageState extends State<GamePage> {
     );
   }
 
+  Future<void> _openPolitics() async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => PoliticalPage(controller: _controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = _controller.state;
@@ -303,6 +312,7 @@ class _GamePageState extends State<GamePage> {
                 onLeave: _confirmLeave,
                 onEndTurn: _endTurn,
                 onDiplomacy: _openDiplomacy,
+                onPolitics: _openPolitics,
                 canEndTurn:
                     !_controller.isNetworked ||
                     (_controller.isMyTurn && !_controller.isSubmitting),

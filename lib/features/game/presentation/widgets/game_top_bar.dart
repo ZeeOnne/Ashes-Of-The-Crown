@@ -15,6 +15,7 @@ class GameTopBar extends StatelessWidget {
     required this.onLeave,
     required this.onEndTurn,
     this.onDiplomacy,
+    this.onPolitics,
     this.canEndTurn = true,
   });
 
@@ -22,6 +23,7 @@ class GameTopBar extends StatelessWidget {
   final VoidCallback onLeave;
   final VoidCallback onEndTurn;
   final VoidCallback? onDiplomacy;
+  final VoidCallback? onPolitics;
 
   /// Whether the local player may end the turn right now (networked play
   /// disables it while another ruler or a request is active).
@@ -103,6 +105,19 @@ class GameTopBar extends StatelessWidget {
                     icon: Icons.handshake_rounded,
                     dense: compact,
                     onPressed: onDiplomacy,
+                  ),
+                ),
+              ],
+              if (onPolitics != null) ...[
+                gap,
+                Tooltip(
+                  message: AppStrings.politicsTitle,
+                  child: GameButton(
+                    key: const Key('politics-button'),
+                    label: AppStrings.politicsTitle,
+                    icon: Icons.account_balance_rounded,
+                    dense: compact,
+                    onPressed: onPolitics,
                   ),
                 ),
               ],

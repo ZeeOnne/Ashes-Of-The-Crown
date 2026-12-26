@@ -387,4 +387,153 @@ abstract final class AppStrings {
   static String diplomacyTreatyBroken(String type) =>
       'The $type was broken; diplomatic reputation suffered.';
   static const String diplomacyViewHistory = 'View history';
+
+  // Politics screen.
+  static const String politicsTitle = 'Politics';
+  static const String politicsKicker = 'THE COUNCIL & THE CROWN';
+  static const String politicsOverview = 'Overview';
+  static const String politicsCouncil = 'Council & Estates';
+  static const String politicsClaims = 'Crown Claims';
+  static const String politicsProposals = 'Political Proposals';
+  static const String politicsRestoration = 'Restoration of the Crown';
+
+  static const String politicsLegitimacy = 'Legitimacy';
+  static const String politicsInfluence = 'Influence';
+  static const String politicsLegitimacySubtitle =
+      'Recognized standing and right to rule.';
+  static const String politicsInfluenceSubtitle =
+      'Spendable political currency for claims, recognition, and proposals.';
+  static const String politicsClaimant = 'Current Claimant';
+  static const String politicsNoClaimant = 'No active claim to the Crown.';
+  static const String politicsRecognition = 'Recognition';
+  static const String politicsRecognizedBy = 'Recognized by';
+  static const String politicsCouncilSupport = 'Council Support';
+  static const String politicsRestorationEligible = 'Restoration Eligible';
+  static const String politicsRestorationNotEligible =
+      'Restoration not yet eligible.';
+  static const String politicsNoProposals = 'No political proposals.';
+  static const String politicsNoClaims = 'No claims to the Crown.';
+  static const String politicsNoHistory = 'No political history yet.';
+  static const String politicsNoEstates = 'No council estates.';
+  static const String politicsRestorationComplete =
+      'The Crown has been restored.';
+  static const String politicsActionInProgress = 'Action in progress...';
+  static const String politicsDuplicateSubmission =
+      'A political action is already being processed.';
+  static const String politicsNotYourTurn = 'It is not your turn.';
+  static const String politicsUnauthorizedGuest =
+      'Guests cannot issue political actions.';
+
+  // Claim actions.
+  static const String politicsEstablishClaim = 'Establish Claim';
+  static const String politicsStrengthenClaim = 'Strengthen Claim';
+  static const String politicsChallengeClaim = 'Challenge Claim';
+  static const String politicsWithdrawClaim = 'Withdraw Claim';
+  static const String politicsSupportClaimant = 'Support Claimant';
+  static const String politicsRecognizeClaimant = 'Recognize Claimant';
+  static const String politicsClaimType = 'Claim Type';
+  static const String politicsClaimTypeDynastic = 'Dynastic';
+  static const String politicsClaimTypePoliticalRecognition =
+      'Political Recognition';
+  static const String politicsClaimTypeRegionalSupport = 'Regional Support';
+  static const String politicsClaimTypeCouncilEndorsement =
+      'Council Endorsement';
+  static const String politicsClaimTypeMajorAchievement = 'Major Achievement';
+  static const String politicsClaimStage = 'Stage';
+  static const String politicsClaimStrength = 'Strength';
+  static const String politicsClaimSupporters = 'Supporters';
+  static const String politicsClaimChallengers = 'Challengers';
+  static const String politicsClaimEstablishedTurn = 'Established';
+  static const String politicsClaimRequirements = 'Requirements';
+  static const String politicsClaimCost = 'Cost';
+  static const String politicsInfluenceCost = '{cost} Influence';
+  static const String politicsInsufficientInfluence =
+      'Not enough Influence to perform this action.';
+  static const String politicsInsufficientLegitimacy =
+      'Your legitimacy is too low for this action.';
+  static const String politicsClaimAlreadyActive =
+      'You already have an active claim. Withdraw it first.';
+
+  // Council / estates.
+  static const String politicsEstateSatisfaction = 'Satisfaction';
+  static const String politicsEstateInfluence = 'Influence';
+  static const String politicsEstateSupport = 'Support';
+  static const String politicsEstatePosition = 'Position';
+  static const String politicsEstateGrievances = 'Grievances';
+  static const String politicsNegotiateEstate = 'Negotiate';
+  static const String politicsNegotiationConcession = 'Concession';
+  static const String politicsConcessionHint = 'Offer a concession...';
+  static const String politicsEstateNeutral = 'Neutral';
+  static const String politicsEstateSupportive = 'Supportive';
+  static const String politicsEstateHostile = 'Hostile';
+
+  // Proposals.
+  static const String politicsNewProposal = 'New Proposal';
+  static const String politicsProposalTo = 'Propose to';
+  static const String politicsProposalType = 'Proposal Type';
+  static const String politicsProposalStatus = 'Status';
+  static const String politicsProposalCreated = 'Created';
+  static String politicsProposalExpires(int turn) => 'Expires: turn $turn';
+  static const String politicsProposalTerms = 'Terms';
+  static const String politicsProposalCost = 'Cost';
+  static const String politicsPending = 'Pending';
+  static const String politicsAccepted = 'Accepted';
+  static const String politicsRejected = 'Rejected';
+  static const String politicsWithdrawn = 'Withdrawn';
+  static const String politicsExpired = 'Expired';
+  static const String politicsAccept = 'Accept';
+  static const String politicsReject = 'Reject';
+  static const String politicsWithdraw = 'Withdraw';
+  static const String politicsProposalHistory = 'Proposal History';
+  static const String politicsNoProposalHistory = 'No proposal history yet.';
+  static const String politicsProposalTypeRecognition = 'Recognition';
+  static const String politicsProposalTypeCouncilSupport = 'Council Support';
+  static const String politicsProposalTypeConcession = 'Concession';
+  static const String politicsProposalTypeSuccessionAgreement =
+      'Succession Agreement';
+  static const String politicsProposalTypeConstitutionalSettlement =
+      'Constitutional Settlement';
+  static const String politicsProposalTypeCoronation = 'Coronation';
+  static const String politicsInfluenceOffered = 'Influence Offered';
+  static const String politicsInfluenceGranted = 'Influence Granted';
+  static const String politicsCommitment = 'Commitment';
+  static const String politicsSettlement = 'Settlement';
+  static const String politicsSupportingClaimant = 'Supporting Claimant';
+  static const String politicsYieldingClaimant = 'Yielding Claimant';
+  static const String politicsSuccessionTerms = 'Terms';
+  static const String politicsConcessionTarget = 'Concession Target';
+  static const String politicsEstateTarget = 'Estate';
+  static const String politicsSendProposal = 'Send Proposal';
+
+  // Restoration.
+  static const String politicsBeginRestoration = 'Begin Restoration';
+  static const String politicsRestoreTheCrown = 'Restore the Crown';
+  static const String politicsRestorationStage = 'Stage';
+  static const String politicsRestorationBegan = 'Restoration Begun';
+  static const String politicsRestorationAdvanced = 'Restoration Advanced';
+  static const String politicsRestorationCompleted = 'Restoration Completed';
+  static const String politicsRestorationNotBegun = 'Restoration not begun.';
+  static const String politicsLegitimacyRequirement = 'Legitimacy';
+  static const String politicsCouncilEndorsementRequirement =
+      'Council Endorsement';
+  static const String politicsRecognitionsRequirement = 'Recognitions';
+  static const String politicsKeyRegionsRequirement = 'Key Regions';
+  static const String politicsPoliticalObjectivesRequirement =
+      'Political Objectives';
+  static const String politicsConditionMet = 'Met';
+  static const String politicsConditionNotMet = 'Not Met';
+  static const String politicsProgress = 'Progress';
+  static const String politicsRestorationCost = 'Restoration Cost';
+  static const String politicsRestorationEligibility = 'Eligibility';
+  static const String politicsEndorseRestoration = 'Endorse Restoration';
+  static const String politicsRecognizeRestoration = 'Recognize Restoration';
+  static const String politicsSecureRegion = 'Secure Region';
+  static const String politicsCompleteObjective = 'Complete Objective';
+  static const String politicsCrownRestored = 'The Crown is restored!';
+  static const String politicsRestorationAlreadyCompleted =
+      'The Crown has already been restored in this game.';
+
+  // Events.
+  static const String politicsPoliticalHistory = 'Political History';
+  static const String politicsEventTurn = 'Turn';
 }
