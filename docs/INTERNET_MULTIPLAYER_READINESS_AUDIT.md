@@ -102,3 +102,11 @@ Dependencies: host-authoritative logic unchanged; LAN preserved; no new packages
 - Whether to support symmetric NATs (relay mandatory).
 - Reconnection grace periods and abandoned-game policy.
 - Mobile (Android/iOS) validation still pending.
+
+## Beta 0.1 Scope
+
+Beta 0.1 is a closed Windows beta focused on LAN/local multiplayer and single-player.
+
+- LAN TCP multiplayer works (Milestone 7): one host binds `0.0.0.0` on a configurable port, clients join by IP/port/ruler name, host-authoritative lobby and game state.
+- Internet multiplayer is NOT part of Beta 0.1 and is NOT production-ready: the rendezvous service is loopback-only, there is no NAT traversal, no public endpoint, no relay deployed, no reconnection, and no clock sync. No backend services are deployed for Beta 0.1. Internet multiplayer is deferred to Milestones M9-M13.
+- Closed beta gate: Windows release build passes, `flutter analyze` reports zero errors, and LAN multiplayer regression tests pass (the pre-existing `serialization_test`/`lan_multiplayer_integration_test` failures and the two RenderFlex UI overflows are documented in `docs/DEVELOPMENT_PROGRESS.md` under Milestone 15).

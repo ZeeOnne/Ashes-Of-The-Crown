@@ -474,7 +474,34 @@ Validation: `dart format` applied to all changed files; `flutter analyze` report
 - `lan_host_server.dart` maps `PoliticalException` to `NetworkErrorCode`: `notActivePlayer` -> `outOfTurn`; identity/permission errors (`unknownPlayer`, `claimNotYours`, `notProposer`, `notReceiver`, `coronationNotClaimant`) -> `unauthorized`; other political domain errors -> `invalidAction`. The fake multiplayer host mirrors out-of-turn/invalid-action rejection.
 - Political model fixes required for authoritative dispatch/sync: `PoliticalRules.grantRecognition` now checks the target profile's `recognizedBy` set for duplicate recognition (previously it checked the recognizer), and value equality was added to all political proposal terms (`RecognitionTerms`, `CouncilSupportTerms`, `ConcessionTerms`, `SuccessionAgreementTerms`, `ConstitutionalSettlementTerms`, `CoronationTerms`), `ClaimRequirements`, and `RestorationConditions` so serialized political state round-trips equal for client synchronization.
 - Tests added/extended: `test/game_engine/multiplayer/political_command_payload_test.dart` (round-trip/kind mapping/intention-only/validation for all 13 payloads), `test/game_engine/multiplayer/hosted_political_dispatch_test.dart` (accepted transitions, costs/legitimacy/state changes, duplicate/out-of-turn/unauthorized/expired/insufficient-legitimacy rejection with state unchanged, all proposal terms, succession participant validation), and `test/infrastructure/networking/lan_multiplayer_integration_test.dart` (authoritative host rejection/broadcast, unauthorized mapping, malformed political payload rejection). Focused results: `flutter test test/game_engine/multiplayer` passes (84 tests); focused LAN political and raw-command tests pass.
-- `dart format` applied to changed Dart files. `flutter analyze` reports no new errors in changed files; pre-existing `undefined_method` `stageGrant` in `lib/infrastructure/networking/http_multiplayer_session_factory.dart:433` remains and full analyzer output is not clean (remaining warnings are pre-existing).
+- `dart format` applied to all changed Dart files. `flutter analyze` reports no new errors in changed files; pre-existing `undefined_method` `stageGrant` in `lib/infrastructure/networking/http_multiplayer_session_factory.dart:433` remains and full analyzer output is not clean (remaining warnings are pre-existing).
 - Pre-existing blocker: `test/infrastructure/networking/serialization_test.dart` (`GameStateCodec round-trips the complete game state after commands`) fails because `GameStateCodec` does not serialize/restore `GameState.economicState` (decoded reports 0 vs 3 after end-of-round). This is an unrelated Milestone 13 economy/networking gap and was not changed here.
 - Exact next step: add `GameController` political command methods plus client API/UI integration and political UI; resolve pre-existing economic-state serialization and `http_multiplayer_session_factory.dart` analyzer blockers separately.
+
+## Milestone 15 — Beta 0.1 Preparation (Closed Beta)
+
+Release preparation milestone. No new gameplay features. Branch `release/beta-0.1-prep` based on `origin/main` (`babd4f2`).
+
+### Integrated feature branches
+- `fix/networking-stage-grant` (`ce9cd53`) — merged as commit `789a2f4` (normal merge commit). Restores `stageGrant` on `AtomicJoinGrantStore`, resolving the compile error in `http_multiplayer_session_factory.dart:433` and allowing the networking tests to load.
+- `feature/political-ui` (`b9ab011`) — already an ancestor of `origin/main` (`babd4f2`); no separate merge commit required, political UI present in the base.
+
+### Stabilization fixes
+- `lib/game_engine/politics/political_state.dart`: `PoliticalState.hashCode` now combines per-entry profile hashes in sorted order, fixing a hashCode/== contract violation (equal states built with different map insertion orders hashed differently). Resolves `game_setup_test` "same configuration produces identical state".
+- `test/features/game/game_flow_test.dart` and `test/game_engine/turns/turn_manager_test.dart`: corrected end-of-round expectations to reflect that `EconomicRules.resolveRound` records an `EconomicReport` per player into `economicState.reports` (intended behavior, previously asserted as empty).
+- `test/features/game/presentation/political_page_test.dart`: added 8 focused widget tests (political screen rendering, legitimacy and influence, council estates, crown claims, political proposals, restoration status, navigation to the Political screen, controller-driven disabled button states, and an establish-claim interaction through `GameController`).
+
+### Test results
+- `flutter analyze`: zero errors (98 pre-existing warnings/infos, no new issues introduced).
+- Full `flutter test`: 487 passing, 4 failing (all pre-existing, documented below).
+- `flutter build windows --release`: success (`build/windows/x64/runner/Release/ashes_of_the_crown.exe`).
+
+### Remaining limitations (Beta 0.1 blockers)
+- `serialization_test.dart`: `GameStateCodec round-trips the complete game state after commands` — `GameStateCodec` does not serialize/restore `GameState.economicState` (decoded reports 0 vs 3). Genuine multiplayer state-sync defect; feature-scale fix (15+ nested economy types need serialization). Pre-existing on `origin/main`.
+- `lan_multiplayer_integration_test.dart`: `LAN gameplay authority host starts the game, validates commands and broadcasts accepted state` — host broadcasts the game state via `GameStateCodec`, but the codec drops `economicState`, so `client.gameState` never equals the host's `initial` state. Same root cause as above; pre-existing.
+- `navigation_journeys_test.dart`: `local hot-seat journey: ...` — pre-existing `RenderFlex` overflow of 33 pixels on the right during GamePage rendering in the default 800x600 test window. Minor UI layout issue, does not affect gameplay.
+- `lobby_page_test.dart`: `LobbyPage client lobby follows the host start and live turn changes` — same pre-existing 33-pixel right overflow. Minor UI layout issue.
+
+### Beta 0.1 scope
+- Windows closed beta only. LAN/local multiplayer is supported. Internet multiplayer is NOT production-ready: rendezvous is loopback-only, no NAT traversal, no public endpoint, no reconnection. Do not deploy backend services.
 
