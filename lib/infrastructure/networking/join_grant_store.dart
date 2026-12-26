@@ -54,7 +54,17 @@ class AtomicJoinGrantStore implements JoinGrantResolver {
     return grant;
   }
 
-  /// Atomically claims and consumes [grantId] exactly once.
+  /// Stages a single-use join grant so it can be claimed later.
+  ///
+  /// Returns `false` when [grant.grantId] has already been consumed, so a
+  /// consumed grant can never be re-staged. Otherwise stores the grant
+  /// (replacing any unclaimed prior entry with the same id) and returns `true`.
+  bool stageGrant(JoinGrant grant) {
+    if (_consumed.contains(grant.grantId)) return false;
+    _grants[grant.grantId] = grant;
+    return true;
+  }
+
   ///
   /// The check-and-remove is synchronous and contains no asynchronous gap, so
   /// it is atomic with respect to every other claim in this isolate. Returns
