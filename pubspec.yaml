@@ -1,0 +1,45 @@
+name: ashes_of_the_crown
+description: "Ashes of the Crown - an original medieval fantasy strategy board game."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Vetted cryptographic primitives for the authenticated, encrypted transport
+  # used by private Internet sessions (X25519, Ed25519, ChaCha20-Poly1305,
+  # HKDF). LAN play does not use this package.
+  cryptography: ^2.9.0
+  # Synchronous SHA-256 for hashing invitation codes and bearer tokens so the
+  # rendezvous and relay services never store them in plaintext.
+  crypto: ^3.0.8
+
+  # AWS client used only by the DynamoDB-backed session store (Milestone 8D
+  # signaling foundation). AWS-specific code stays behind the SessionStore
+  # interface; the app ships the local in-memory store unless an operator
+  # configures the DynamoDB adapter. No AWS resources are created or deployed
+  # by this milestone, and no credentials are bundled.
+  aws_client: ^0.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Both typefaces are variable fonts distributed under the SIL Open Font
+  # License 1.1. License texts live next to the font files.
+  fonts:
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/cinzel/Cinzel-Variable.ttf
+    - family: EB Garamond
+      fonts:
+        - asset: assets/fonts/eb_garamond/EBGaramond-Variable.ttf
+        - asset: assets/fonts/eb_garamond/EBGaramond-Italic-Variable.ttf
+          style: italic

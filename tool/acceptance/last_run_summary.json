@@ -1,0 +1,105 @@
+{
+  "mode": "relay",
+  "at": "2026-12-24T11:09:38.370995Z",
+  "results": {
+    "backend_process_started": {
+      "passed": true,
+      "detail": "pid 16200 port 52965"
+    },
+    "relay_process_started": {
+      "passed": true,
+      "detail": "pid 7820 port 52972"
+    },
+    "host_starts_private_session_and_registers": {
+      "passed": true,
+      "detail": "port=52975 snapshot={\"rendezvousConnected\":true,\"fingerprint\":\"4EAD-AB89-2BC7-39E9\",\"relayEndpoint\":\"127.0.0.1:52972\",\"pendingRequestIds\":[]}"
+    },
+    "host_snapshot_lists_pending_request": {
+      "passed": true,
+      "detail": "requestId=req-638083115"
+    },
+    "guest_discovers_session_by_invitation_code": {
+      "passed": true,
+      "detail": "requestId=req-638083115"
+    },
+    "host_approves_guest_and_issues_grant": {
+      "passed": true,
+      "detail": "Join request approved."
+    },
+    "guest_attaches_to_relay": {
+      "passed": true,
+      "detail": "route=relay localPlayerId=player-1"
+    },
+    "host_accepts_peer_and_handshake_completes": {
+      "passed": true,
+      "detail": "route=relay"
+    },
+    "guest_receives_authoritative_lobby_state": {
+      "passed": true,
+      "detail": "{\"present\":true,\"lobbyId\":\"acceptance-lobby\",\"hostId\":\"host-1\",\"status\":\"waiting\",\"playerCount\":2,\"canStart\":false,\"players\":[{\"playerId\":\"host-1\",\"displayName\":\"Host\",\"factionId\":\"houseElarion\",\"ready\":false},{\"playerId\":\"player-1\",\"displayName\":\"Guest\",\"factionId\":null,\"ready\":false}]}"
+    },
+    "guest_receives_host_controlled_identity": {
+      "passed": true,
+      "detail": "player-1"
+    },
+    "guest_selects_faction": {
+      "passed": true,
+      "detail": "Faction selected."
+    },
+    "guest_becomes_ready": {
+      "passed": true,
+      "detail": ""
+    },
+    "host_becomes_ready": {
+      "passed": true,
+      "detail": ""
+    },
+    "host_starts_game": {
+      "passed": true,
+      "detail": "error=null"
+    },
+    "guest_receives_game_started_state": {
+      "passed": true,
+      "detail": "round=1"
+    },
+    "host_passes_first_turn": {
+      "passed": true,
+      "detail": "Turn ended. Guest of House Dravenhold is now active."
+    },
+    "guest_sends_valid_gameplay_intent": {
+      "passed": true,
+      "detail": "Lumber Camp constructed in Eastern Coast Seat."
+    },
+    "host_validates_and_applies_intent": {
+      "passed": true,
+      "detail": "round=1"
+    },
+    "guest_receives_updated_authoritative_state": {
+      "passed": true,
+      "detail": "round=1"
+    },
+    "guest_passes_turn_back": {
+      "passed": true,
+      "detail": "Round 1 is complete. Round 2 begins with Host."
+    },
+    "unauthorized_out_of_turn_intent_rejected": {
+      "passed": true,
+      "detail": "error=outOfTurn"
+    },
+    "guest_disconnects": {
+      "passed": true,
+      "detail": "status=failed"
+    },
+    "host_detects_disconnect_and_updates_session": {
+      "passed": false,
+      "detail": "lobby still lists [host-1, player-1] and game domains [host-1, player-1]; no running-game disconnect update exists"
+    },
+    "guest_reconnects_with_authorized_mechanism": {
+      "passed": false,
+      "detail": "not implemented: single-use grant is consumed and there is no reconnect/grace flow"
+    }
+  },
+  "notes": [
+    "After guest disconnect in started game: lobby players=[host-1, player-1], game domains=[host-1, player-1]. The authoritative implementation intentionally leaves disconnected players in a running game (no reconnect/surrender rule)."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-24T11:09:18.447458Z",
+  "results": {
+    "invalid_invitation_malformed_rejected": {
+      "passed": true,
+      "detail": "error=invalidInvitationCode message=The invitation code is not valid."
+    },
+    "invalid_invitation_unknown_rejected": {
+      "passed": true,
+      "detail": "code=F2MD-HGF1-KSRX-D1JT error=invalidInvitationCode message=The invitation code does not match any active game."
+    },
+    "expired_invitation_removed_by_signaling": {
+      "passed": true,
+      "detail": "resolve codeHash=e1abd066ebf14ce48094fb759688210fb3eb2826957bcfa4974236200606d940 returned sessionNotFound=true"
+    },
+    "expired_invitation_rejected": {
+      "passed": true,
+      "detail": "error=invalidInvitationCode message=The invitation code does not match any active game."
+    },
+    "waiting_lobby_guest_disconnect_updates_host": {
+      "passed": true,
+      "detail": "players=[lobbydrop-host-1798110509980836] removedGuest=player-1"
+    },
+    "relay_interruption_guest_detects_loss": {
+      "passed": true,
+      "detail": "type=SessionEndedEvent message=Connection to the host was lost: SecureChannelException: Socket closed unexpectedly"
+    },
+    "relay_interruption_guest_fails_closed": {
+      "passed": true,
+      "detail": "isConnected=false stage=failed"
+    },
+    "relay_interruption_blocks_further_commands": {
+      "passed": true,
+      "detail": "accepted=false error=connectionLost"
+    },
+    "host_termination_guest_detects_loss": {
+      "passed": true,
+      "detail": "message=Connection to the host was lost: SecureChannelException: Socket closed unexpectedly"
+    },
+    "host_termination_guest_fails_closed": {
+      "passed": true,
+      "detail": "isConnected=false stage=failed"
+    },
+    "relay_capture_observed_encrypted_traffic": {
+      "passed": true,
+      "detail": "connections=2 bytes=28097 tapBytes=28097 hostRunning=true"
+    },
+    "relay_cannot_read_plaintext_game_messages": {
+      "passed": true,
+      "detail": "markersChecked=8 leaked=[]"
+    }
+  },
+  "notes": [
+    "Expired host started with hostId=expired-host-1798110500745769",
+    "After relay interruption the guest fails closed with no automatic reconnection; architecture retry prompt/reconnect is not implemented."
+  ]
+}
