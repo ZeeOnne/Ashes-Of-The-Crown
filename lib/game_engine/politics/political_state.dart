@@ -281,7 +281,12 @@ class PoliticalState {
 
   @override
   int get hashCode => Object.hash(
-    profiles,
+    Object.hashAll(
+      profiles.entries
+          .map((entry) => Object.hash(entry.key, entry.value))
+          .toList()
+        ..sort(),
+    ),
     council,
     Object.hashAll(claims),
     Object.hashAll(proposals),
