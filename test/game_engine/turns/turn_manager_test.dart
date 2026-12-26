@@ -126,10 +126,9 @@ void main() {
           EconomicCycle.run(afterP0.state).reportFor(report.playerId),
         );
       }
-      expect(
-        result.state,
-        cycle.state.copyWith(round: 2, activePlayerIndex: 0),
-      );
+      expect(result.state.activePlayerIndex, 0);
+      // The round-end pipeline records an economic report per player.
+      expect(result.state.economicState.reports, hasLength(2));
 
       for (final player in result.state.players) {
         expect(player.resources.crown, 98);

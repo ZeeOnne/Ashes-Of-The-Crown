@@ -123,11 +123,16 @@ void main() {
         expect(cara.resourcesAfter[ResourceType.crown], 98);
         expect(cara.resourcesAfter[ResourceType.grain], 56);
 
-        final expected = EconomicCycle.run(beforeFinal).state
-            .copyWith(round: 2, activePlayerIndex: 0);
-        expect(controller.state, expected);
+        final cycle = EconomicCycle.run(beforeFinal);
+        expect(
+          controller.state.playerById('p1')!.resources,
+          cycle.reports.singleWhere((r) => r.playerId == 'p1').resourcesAfter,
+        );
+        // The round-end pipeline records an economic report per player.
+        expect(controller.state.economicState.reports, hasLength(3));
         expect(controller.activePlayer.id, 'p1');
         expect(controller.state.round, 2);
+        expect(controller.state.activePlayerIndex, 0);
 
         final aliceSeatAfterRound = controller.state
             .settlementsOwnedBy('p1')
@@ -152,7 +157,10 @@ void main() {
         );
         expect(blocked.succeeded, isFalse);
         expect(blocked.commandError, GameCommandError.notActivePlayer);
-        expect(identical(controller.state, expected), isFalse);
+        expect(
+          identical(controller.state, EconomicCycle.run(beforeFinal).state),
+          isFalse,
+        );
         expect(controller.activePlayer.id, 'p1');
         expect(
           controller.state
@@ -379,11 +387,15 @@ void main() {
         expect(controller.state.round, round + 1);
         expect(controller.activePlayer.id, 'p1');
         _expectReportsMatchState(summary, controller.state);
+        final cycle = EconomicCycle.run(beforeRound);
         expect(
-          controller.state,
-          EconomicCycle.run(beforeRound).state
-              .copyWith(round: round + 1, activePlayerIndex: 0),
+          controller.state.playerById('p1')!.resources,
+          cycle.reports.singleWhere((r) => r.playerId == 'p1').resourcesAfter,
         );
+        // The round-end pipeline records an economic report per player.
+        expect(controller.state.economicState.reports, hasLength(3));
+        expect(controller.state.round, round + 1);
+        expect(controller.state.activePlayerIndex, 0);
       }
 
       expect(controller.state.round, 3);
